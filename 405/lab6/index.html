@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lab 6</title>
+<style>
+body{font-family:Arial;text-align:center;margin-top:50px}
+button{padding:10px 20px;margin:10px;font-size:18px}
+textarea{width:300px;height:80px}
+</style>
+</head>
+
+<body>
+
+<h2>Like or Dislike</h2>
+
+<button id="like">👍 <span id="likeCount">0</span></button>
+<button id="dislike">👎 <span id="dislikeCount">0</span></button>
+
+<h3>Comments</h3>
+<textarea id="comment"></textarea><br>
+<button id="submit">Submit</button>
+<button id="clear">Clear</button>
+
+<ul id="commentsList"></ul>
+
+<script>
+let likes=Number(localStorage.getItem("likes"))||0;
+let dislikes=Number(localStorage.getItem("dislikes"))||0;
+let voted=localStorage.getItem("voted");
+let comments=JSON.parse(localStorage.getItem("comments"))||[];
+
+document.getElementById("likeCount").innerText=likes;
+document.getElementById("dislikeCount").innerText=dislikes;
+
+function renderComments(){
+let list=document.getElementById("commentsList");
+list.innerHTML="";
+comments.forEach(c=>{
+list.innerHTML+=`<li>${c}</li>`;
+});
+}
+renderComments();
+
+document.getElementById("like").onclick=()=>{
+if(!voted){
+likes++;
+localStorage.setItem("likes",likes);
+localStorage.setItem("voted","yes");
+document.getElementById("likeCount").innerText=likes;
+}
+};
+
+document.getElementById("dislike").onclick=()=>{
+if(!voted){
+dislikes++;
+localStorage.setItem("dislikes",dislikes);
+localStorage.setItem("voted","yes");
+document.getElementById("dislikeCount").innerText=dislikes;
+}
+};
+
+document.getElementById("submit").onclick=()=>{
+let text=document.getElementById("comment").value;
+if(text && !localStorage.getItem("commented")){
+comments.push(text);
+localStorage.setItem("comments",JSON.stringify(comments));
+localStorage.setItem("commented","yes");
+renderComments();
+document.getElementById("comment").value="";
+}
+};
+
+document.getElementById("clear").onclick=()=>{
+localStorage.clear();
+location.reload();
+};
+</script>
+
+</body>
+</html>
